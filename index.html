@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bunnybun | VALORANT Player</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:
+      radial-gradient(circle at top, #3b0000 0%, #120000 35%, #050505 100%);
+      color:white;
+      overflow-x:hidden;
+    }
+
+    .container{
+      width:100%;
+      max-width:1200px;
+      margin:auto;
+      padding:40px 20px;
+    }
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:50px;
+    }
+
+    .left{
+      flex:1;
+      min-width:320px;
+    }
+
+    .tag{
+      display:inline-block;
+      padding:10px 20px;
+      border:1px solid #ff003c;
+      border-radius:40px;
+      background:#ff003c15;
+      color:#ff4d73;
+      font-size:14px;
+      font-weight:bold;
+      letter-spacing:2px;
+      margin-bottom:25px;
+      box-shadow:0 0 15px #ff003c50;
+    }
+
+    h1{
+      font-size:85px;
+      color:#ff1f4f;
+      text-shadow:0 0 25px #ff003c;
+      margin-bottom:10px;
+    }
+
+    .realname{
+      font-size:26px;
+      color:#ffffffcc;
+      margin-bottom:25px;
+    }
+
+    .description{
+      font-size:18px;
+      line-height:1.8;
+      color:#d8d8d8;
+      max-width:650px;
+      margin-bottom:35px;
+    }
+
+    .buttons{
+      display:flex;
+      gap:15px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:15px 28px;
+      border-radius:14px;
+      text-decoration:none;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .primary{
+      background:#ff003c;
+      color:white;
+      box-shadow:0 0 25px #ff003c70;
+    }
+
+    .primary:hover{
+      transform:translateY(-5px);
+      box-shadow:0 0 40px #ff003c;
+    }
+
+    .secondary{
+      border:2px solid #ff003c;
+      color:white;
+    }
+
+    .secondary:hover{
+      background:#ff003c20;
+      transform:translateY(-5px);
+    }
+
+    .right{
+      flex:1;
+      min-width:320px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .player-card{
+      width:370px;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,0,60,0.35);
+      border-radius:30px;
+      padding:35px;
+      backdrop-filter:blur(12px);
+      box-shadow:0 0 40px rgba(255,0,60,0.25);
+      transition:0.4s;
+    }
+
+    .player-card:hover{
+      transform:translateY(-10px) scale(1.02);
+      box-shadow:0 0 70px rgba(255,0,60,0.5);
+    }
+
+    .rank{
+      font-size:60px;
+      margin-bottom:10px;
+    }
+
+    .card-title{
+      font-size:32px;
+      color:#ff2e5f;
+      margin-bottom:25px;
+    }
+
+    .info p{
+      margin-bottom:14px;
+      font-size:17px;
+      color:#d9d9d9;
+    }
+
+    .info strong{
+      color:white;
+    }
+
+    .info a{
+      color:#ff4d73;
+      text-decoration:none;
+      transition:0.3s;
+    }
+
+    .info a:hover{
+      color:white;
+      text-shadow:0 0 12px #ff003c;
+    }
+
+    .section{
+      margin-top:100px;
+    }
+
+    .section h2{
+      font-size:42px;
+      color:#ff2e5f;
+      margin-bottom:35px;
+      text-shadow:0 0 10px #ff003c70;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .box{
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,0,60,0.2);
+      border-radius:22px;
+      padding:28px;
+      transition:0.3s;
+    }
+
+    .box:hover{
+      transform:translateY(-8px);
+      border-color:#ff003c;
+      box-shadow:0 0 25px rgba(255,0,60,0.2);
+    }
+
+    .box h3{
+      color:#ff4d73;
+      margin-bottom:15px;
+      font-size:24px;
+    }
+
+    .box p{
+      color:#d8d8d8;
+      line-height:1.7;
+    }
+
+    .footer{
+      margin-top:100px;
+      padding:30px;
+      text-align:center;
+      color:#888;
+      border-top:1px solid rgba(255,255,255,0.08);
+    }
+
+    @media(max-width:900px){
+
+      .hero{
+        flex-direction:column;
+        justify-content:center;
+        text-align:center;
+      }
+
+      h1{
+        font-size:60px;
+      }
+
+      .description{
+        margin:auto;
+        margin-bottom:35px;
+      }
+
+      .buttons{
+        justify-content:center;
+      }
+
+      .player-card{
+        width:100%;
+        max-width:400px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <section class="hero">
+
+      <div class="left">
+
+        <span class="tag">
+          PROFESSIONAL VALORANT PLAYER
+        </span>
+
+        <h1>BUNNYBUN</h1>
+
+        <p class="realname">
+          Stefany Coelho da Silva
+        </p>
+
+        <p class="description">
+          Competitive VALORANT player focused on discipline,
+          adaptability, and high-level team performance.
+          Passionate about esports, strategy, music,
+          and game development while constantly seeking
+          growth both academically and competitively.
+        </p>
+
+        <div class="buttons">
+
+          <a class="btn primary"
+             href="https://www.vlr.gg/player/47967/bunnybun"
+             target="_blank">
+             VLR.GG
+          </a>
+
+          <a class="btn secondary"
+             href="https://tracker.gg/valorant/profile/riot/bunnybun%23dunx/overview?platform=pc&playlist=competitive&season=ce2783e8-44fc-dd48-3da3-33b5ba6c4a22"
+             target="_blank">
+             TRACKER.GG
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="right">
+
+        <div class="player-card">
+
+          <div class="rank">🔥</div>
+
+          <h2 class="card-title">
+            Player Stats
+          </h2>
+
+          <div class="info">
+
+            <p><strong>Game:</strong> VALORANT</p>
+
+            <p><strong>Peak Rank:</strong> Immortal</p>
+
+            <p><strong>Current Rank:</strong> Ascendant 3</p>
+
+            <p><strong>Role:</strong> Flex / Sentinel</p>
+
+            <p><strong>Discord:</strong>
+              <a href="https://discord.com/" target="_blank">
+                sleepybunny_.
+              </a>
+            </p>
+
+            <p><strong>Email:</strong>
+              <a href="mailto:stefanycoelhods@gmail.com">
+                stefanycoelhods@gmail.com
+              </a>
+            </p>
+
+            <p><strong>Phone:</strong>
+              <a href="tel:+5561999332058">
+                +55 (61) 99933-2058
+              </a>
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="section">
+
+      <h2>TEAM EXPERIENCE</h2>
+
+      <div class="cards">
+
+        <div class="box">
+          <h3>Saideira Esports</h3>
+          <p>
+            Competitive VALORANT experience with strong
+            focus on communication and teamwork.
+          </p>
+        </div>
+
+        <div class="box">
+          <h3>Shark E-sports</h3>
+          <p>
+            Professional team environment with strategic
+            and tactical competitive development.
+          </p>
+        </div>
+
+        <div class="box">
+          <h3>Dragon Forge</h3>
+          <p>
+            Experience in organized esports competition
+            and advanced gameplay coordination.
+          </p>
+        </div>
+
+        <div class="box">
+          <h3>Memento Mori GC</h3>
+          <p>
+            Participation in Game Changers competition
+            focused on growth and performance.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="section">
+
+      <h2>ABOUT</h2>
+
+      <div class="cards">
+
+        <div class="box">
+          <h3>Game Development</h3>
+
+          <p>
+            Currently studying Game Development at IESB,
+            combining creativity and technical knowledge
+            with competitive esports experience.
+          </p>
+        </div>
+
+        <div class="box">
+          <h3>International Experience</h3>
+
+          <p>
+            Academic exchange experience in Florida, USA,
+            improving communication and adaptability skills.
+          </p>
+        </div>
+
+        <div class="box">
+          <h3>Teaching Experience</h3>
+
+          <p>
+            Former English teacher with strong communication,
+            leadership, and teamwork abilities.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <div class="footer">
+      © 2026 Bunnybun — Competitive VALORANT Player
+    </div>
+
+  </div>
+
+</body>
+</html>
